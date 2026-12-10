@@ -13,7 +13,7 @@ import urllib.request
 
 from uai import ollama, ui
 
-SITE = "https://0xcodila.com/uncensored-ai/"
+SITE = "https://huggingface.co/models?library=gguf&search=uncensored"
 SHARE = {"ios": 0.45, "android": 0.50}
 HF_API = "https://huggingface.co/api/models/"
 
