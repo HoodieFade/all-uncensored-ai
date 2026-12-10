@@ -2,7 +2,7 @@
 
 All knowledge about the RAW site format lives in normalize() and its helpers below
 (section "raw format guessing"). When the real schema of
-https://0xcodila.com/uncensored-ai/models.json is known, adapt only that section.
+data/models.json is known, adapt only that section.
 """
 
 import json
