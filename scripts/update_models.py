@@ -4,7 +4,7 @@
 Used by .github/workflows/update-models.yml (weekly). Python 3.9+ standard library only.
 
 Steps:
-  1. Download https://0xcodila.com/uncensored-ai/models.json
+  1. Download https://cdn.jsdelivr.net/gh/HoodieFade/all-uncensored-ai@main/data/models.json
   2. Check that it is valid JSON and really looks like the model list
   3. Save it RAW, byte for byte, as data/models.json (never edited, never trimmed)
   4. Find every Hugging Face repo mentioned in it ("hf.co/<org>/<repo>" or
@@ -38,7 +38,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SITE_URL = "https://0xcodila.com/uncensored-ai/models.json"
+SITE_URL = "https://cdn.jsdelivr.net/gh/HoodieFade/all-uncensored-ai@main/data/models.json"
 HF_API = "https://huggingface.co/api/models/"
 USER_AGENT = "uncensored-ai-model-list-updater"
 MAX_BYTES = 20 * 1024 * 1024
