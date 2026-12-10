@@ -259,7 +259,7 @@ class LoadTests(unittest.TestCase):
         self.assertEqual(ms[0].name, "Env")
 
 
-# Five real entries copied from https://0xcodila.com/uncensored-ai/models.json (Dec 2026, trimmed keys).
+# Five real entries copied from data/models.json (Dec 2026, trimmed keys).
 # On the site "hf" is the original model page and "gguf" is the repo Ollama pulls from;
 # computer sizes are [size_gb, number of files], phone sizes are plain numbers.
 REAL_SITE = json.loads("""
