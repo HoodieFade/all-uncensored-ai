@@ -47,8 +47,8 @@ class FetchTests(FeatureTest):
         self.assertEqual(url, update.FALLBACK_URL)
         self.assertEqual(seen, [update.PRIMARY_URL, update.FALLBACK_URL])
         self.assertEqual(update.PRIMARY_URL,
-                         "https://raw.githubusercontent.com/51bodila/all-uncensored-ai/main/data/models.json")
-        self.assertEqual(update.FALLBACK_URL, "https://0xcodila.com/uncensored-ai/models.json")
+                         "https://raw.githubusercontent.com/HoodieFade/all-uncensored-ai/main/data/models.json")
+        self.assertEqual(update.FALLBACK_URL, "https://cdn.jsdelivr.net/gh/HoodieFade/all-uncensored-ai@main/data/models.json")
 
     def test_bad_primary_then_bad_fallback(self):
         with self.assertRaises(update.UpdateError):
