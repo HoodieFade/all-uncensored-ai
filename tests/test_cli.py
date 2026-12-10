@@ -225,16 +225,16 @@ class InstallFlowTests(unittest.TestCase):
         self.assertIn("turn Wi-Fi off and ask it something: it still answers", out)
         self.assertIn("ollama run my-ai", out)
         self.assertIn("uai remove", out)
-        self.assertIn("Follow @0xCodila", out)
+        self.assertIn("Follow @HoodieFade_", out)
         self.assertIn(("create", "hf.co/test-org/bravo-4b-vision-uncensored-GGUF:Q4_K_M", 8192), calls)
 
     def test_interactive_choose_on_site(self):
         calls, mods = fakes()
         stdin = "B\nollama run hf.co/test-org/alpha-9b-uncensored-GGUF:Q4_K_M\ny\n"
         code, out, _ = self.run_main(["--profile", "rtx3060"], mods, stdin=stdin)
-        self.browser.assert_called_once_with("https://0xcodila.com/uncensored-ai/")
+        self.browser.assert_called_once_with("https://huggingface.co/models?library=gguf&search=uncensored")
         self.assertEqual(code, 0)
-        self.assertIn("https://0xcodila.com/uncensored-ai/", out)
+        self.assertIn("https://huggingface.co/models?library=gguf&search=uncensored", out)
         self.assertIn(("pull", "hf.co/test-org/alpha-9b-uncensored-GGUF:Q4_K_M", 5.6), calls)
 
     def test_interactive_declined_alternative(self):
