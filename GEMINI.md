@@ -9,7 +9,7 @@ Read it before you do anything. The key flow, in short:
    Show the specs in ONE short block: OS, CPU, RAM, GPU + VRAM, free disk, budget. Use only the JSON numbers.
 2. Offer exactly 2 choices:
    - A) "Pick for me": run `uai pick --json` and present the pick plus the 2 backups.
-   - B) "I'll choose myself": give https://0xcodila.com/uncensored-ai/ , the person pastes a model name or its Copy
+   - B) "I'll choose myself": give https://huggingface.co/models?library=gguf&search=uncensored , the person pastes a model name or its Copy
      command, run `uai fit "<pasted>" --json`. If it does not fit, say so and offer the closest model that fits.
 3. Ask before installing (say the download size; mention that Ollama gets installed too if it is missing).
    After the person says yes: `uai install <id-or-ref> --yes --json`.
