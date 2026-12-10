@@ -4,14 +4,14 @@
 
 <p align="center">
   <b>Your own uncensored AI on your computer or your phone. Free, offline and private: no account, no limits, no refusals.</b><br>
-  One command checks your device, picks the best of hundreds of ranked models (uncensored builds next to the makers' originals), installs and tunes it. On a phone you get the exact file and 4 steps, and every model is on <a href="https://0xcodila.com/uncensored-ai/">0xcodila.com/uncensored-ai</a>.
+  One command checks your device, picks the best of hundreds of ranked models (uncensored builds next to the makers' originals), installs and tunes it. On a phone you get the exact file and 4 steps.
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <img alt="Computers: Windows, macOS, Linux" src="https://img.shields.io/badge/computer-Windows%20%7C%20macOS%20%7C%20Linux-111111?style=flat-square">
   <a href="PHONE.md"><img alt="Phones: iPhone and Android" src="https://img.shields.io/badge/phone-iPhone%20%7C%20Android-111111?style=flat-square"></a>
-  <a href="https://x.com/0xCodila"><img alt="Follow @0xCodila" src="https://img.shields.io/badge/Follow-%400xCodila-111111?style=flat-square&logo=x&logoColor=white"></a>
+  <a href="https://x.com/HoodieFade_"><img alt="Follow @HoodieFade_" src="https://img.shields.io/badge/Follow-%40HoodieFade__-111111?style=flat-square&logo=x&logoColor=white"></a>
 </p>
 
 Cloud AIs refuse or hedge on plenty of harmless questions, and every chat goes to their servers. Choosing a local uncensored model yourself means comparing over 100 models and their quants against your VRAM, and then Ollama's 4K default context (on cards under 24 GB) makes long chats forget how they started. uai does the choosing and the setup:
@@ -36,13 +36,13 @@ Measured on an RTX 3060 12 GB with Windows 11 and Ollama 0.40.21: Qwen3.5-9B-her
 **macOS and Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/51bodila/all-uncensored-ai/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/HoodieFade/all-uncensored-ai/main/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/51bodila/all-uncensored-ai/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/HoodieFade/all-uncensored-ai/main/install.ps1 | iex
 ```
 
 The installer puts the app in `~/.uncensored-ai/app`, adds the `uai` command to your PATH and starts the setup. If Python 3.9 or newer is missing, it installs one with the official uv installer.
@@ -52,7 +52,7 @@ The installer puts the app in `~/.uncensored-ai/app`, adds the `uai` command to 
 **Or clone it.**
 
 ```bash
-git clone https://github.com/51bodila/all-uncensored-ai.git
+git clone https://github.com/HoodieFade/all-uncensored-ai.git
 cd all-uncensored-ai
 python3 uai.py
 ```
@@ -70,22 +70,10 @@ GrokBot can send tasks to your own model and get the answers back. `uai grokbot`
 ## How it works
 
 1. It reads your GPU, memory and free disk space.
-2. You choose: **A)** it shows the best uncensored model and the best original model (the maker's own version, with its refusals) that fit your computer, side by side with their scores and the difference, and you pick one, or **B)** you pick one yourself on [0xcodila.com/uncensored-ai](https://0xcodila.com/uncensored-ai/) and paste its name or its Copy command. If your pick does not fit, uai says so and offers the closest model that does.
+2. You choose: **A)** it shows the best uncensored model and the best original model (the maker's own version, with its refusals) that fit your computer, side by side with their scores and the difference, and you pick one, or **B)** you pick one yourself on [Hugging Face](https://huggingface.co/models?library=gguf&search=uncensored) and paste its name or its Copy command. If your pick does not fit, uai says so and offers the closest model that does.
 3. It installs Ollama and the model, tunes it, tests the speed, and you chat in the terminal (`ollama run my-ai`) or in the Ollama app (choose `my-ai`).
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-flow-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/diagram-flow-light.png">
-    <img alt="uai checks your GPU, VRAM, RAM and free disk, you choose A) pick for me or B) pick a model yourself on 0xcodila.com/uncensored-ai, and then uai installs Ollama if it is missing, downloads the best quant that fits, tunes the model as my-ai and tests its speed, so you can chat offline with ollama run my-ai or in the Ollama app." src="assets/diagram-flow-light.png" width="100%">
-  </picture>
-</p>
-
 It works offline after setup. On a phone, follow [PHONE.md](PHONE.md) instead.
-
-<p align="center">
-  <img alt="uai checks the computer and picks the strongest model that fits (real run on an RTX 3060, Windows 11)" src="assets/demo-uai.gif" width="100%">
-</p>
 
 <table>
   <tr>
@@ -188,7 +176,7 @@ Some uncensored models answer everything and know very little. uai ranks every m
 
 Both scores become percentiles within the list and count equally. "Pick for me" skips models in the bottom 25% on NatInt unless nothing else fits. On a near tie, it prefers a model that can also read images. Unscored models come last.
 
-Every Monday a GitHub Action refreshes the list: it reads the newest UGI Leaderboard scores, searches Hugging Face for new uncensored GGUF builds and new official models, adds them with their real file sizes (new models without scores are marked as not scored yet), and drops models whose files are gone. The site 0xcodila.com/uncensored-ai reads the same list. `uai update` brings it to your computer.
+The list is in [data/models.json](data/models.json): UGI Leaderboard scores and real file sizes for every model (models without scores are marked as not scored yet). `uai update` brings it to your computer.
 
 <p align="center">
   <picture>
@@ -269,12 +257,9 @@ MIT. See [LICENSE](LICENSE).
 ---
 
 <p align="center">
-  Independently compiled. Not affiliated with any model maker.<br>
-  <a href="https://0xcodila.com/uncensored-ai/">0xcodila.com/uncensored-ai</a>
+  Independently compiled. Not affiliated with any model maker.
 </p>
 
 <p align="center">
-  <a href="https://x.com/0xCodila"><img src="assets/codila.jpg" alt="@0xCodila" width="64" height="64"></a><br>
-  Made by <a href="https://x.com/0xCodila">@0xCodila</a><br>
-  <sub>Follow on X for updates to the model list.</sub>
+  Follow <a href="https://x.com/HoodieFade_">@HoodieFade_</a> on X
 </p>
