@@ -362,7 +362,13 @@ def parse_ugi_csv(text):
             "thinking": (r.get("Is Thinking Model") or "").lower() == "true",
             "release": rel,
         })
-    return rows
+    # A model can have several rows (thinking on, thinking off, other templates): keep its best one.
+    best = {}
+    for row in rows:
+        cur = best.get(row["link"])
+        if cur is None or row["ugi"] + row["natint"] > cur["ugi"] + cur["natint"]:
+            best[row["link"]] = row
+    return list(best.values())
 
 
 def fmt_b(x):
@@ -593,8 +599,15 @@ def refresh_scores(models, board):
     return changed
 
 
+# Renamed on Hugging Face and already in the list under the new name: do not add these again.
+RENAMED = ("llmfan46/Qwen3.5-35B-A3B-heretic-v2",)
+
+
 def existing_keys(models):
     keys = set()
+    for repo in RENAMED:
+        keys.add(repo.lower())
+        keys.add(norm_name(repo))
     for m in models:
         keys.add(norm_name(m.get("name") or ""))
         if m.get("gguf"):
