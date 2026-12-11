@@ -90,6 +90,79 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .win .ft{display:flex;align-items:center;justify-content:space-between;margin-top:calc(var(--u)*20);font-size:calc(var(--u)*20);color:var(--soft)}
 .win .ft b{background:var(--mint);color:var(--dark);font-weight:600;border-radius:99px;padding:calc(var(--u)*9) calc(var(--u)*24)}
 
+/* як запустити */
+.how{padding:clamp(48px,6vw,88px) 0 0}
+.howtop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.howtop .tabs{margin:0;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px;padding:5px}
+.howgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:28px 56px;margin-top:36px;align-items:stretch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;align-content:center}
+.step{position:relative;overflow:hidden;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px 26px 24px 22px;border-radius:30px;transition:background .25s,box-shadow .25s}
+.step:hover{background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.step[aria-pressed="true"]{background:var(--paper);box-shadow:inset 0 0 0 1px rgb(20 70 46/.07),var(--shade)}
+.step .no{font:600 46px/.95 var(--head);letter-spacing:-.05em;color:var(--leaf);min-width:.62em}
+.step b{display:block;font:600 25px/1.15 var(--head);letter-spacing:-.034em}
+.step .tx span{display:block;margin-top:6px;max-width:27em}
+.stage{position:relative;isolation:isolate;overflow:hidden;min-height:580px;border-radius:44px;display:grid;place-items:center;padding:34px 26px;container-type:inline-size}
+.sc{width:min(100%,540px);animation:rise .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes show{from{opacity:0;transform:translateY(5px)}}
+.sc .card{box-shadow:0 44px 74px -26px rgb(6 70 46/.55),0 8px 22px rgb(6 70 46/.12);padding:30px;transform:none}
+.sc-card{width:min(100%,430px);position:relative}
+.sc-card .foot .pill{position:relative}
+.sc-card .foot .pill::after{content:"";position:absolute;inset:0;border-radius:99px;box-shadow:0 0 0 3px var(--acc);animation:ring 1.5s ease-out infinite}
+@keyframes ring{from{opacity:.9}to{opacity:0;transform:scale(1.22,1.5)}}
+.sc-keys{display:grid;gap:30px;justify-items:center}
+.keys{display:flex;gap:14px}
+.key{min-width:96px;height:96px;padding:0 24px;border-radius:24px;background:linear-gradient(#fff,#f3efe2);box-shadow:inset 0 -2px 0 #fff,0 9px 0 #cfd8c4,0 30px 40px -14px rgb(6 70 46/.5);display:grid;place-items:center;font:500 28px/1 var(--head);letter-spacing:-.03em;animation:press 2.6s .3s ease-in-out infinite}
+.key svg{width:40px;height:40px;display:block}
+@keyframes press{0%,22%,100%{transform:none}8%{transform:translateY(6px);box-shadow:inset 0 -2px 0 #fff,0 3px 0 #cfd8c4,0 16px 24px -10px rgb(6 70 46/.5)}}
+.find{width:100%;background:var(--paper);border-radius:30px;padding:12px;box-shadow:0 44px 74px -26px rgb(6 70 46/.55),0 8px 22px rgb(6 70 46/.12)}
+.find .fi{display:flex;align-items:center;gap:16px;padding:14px 18px;font-size:27px;letter-spacing:-.025em}
+.find .fi svg{width:26px;height:26px;flex:none}
+.find .fi i{display:inline-block;width:2.5px;height:1.05em;background:var(--acc);margin-left:3px;vertical-align:-.16em;animation:blink 1.1s steps(1) infinite}
+.find .ro{display:flex;align-items:center;gap:18px;background:var(--tint);border-radius:22px;padding:16px 18px;font-weight:500;font-size:22px;letter-spacing:-.025em;animation:show .4s .5s both}
+.find .ro kbd{margin-left:auto;font:500 16px/1 "Geist",sans-serif;background:var(--ink);color:var(--cream);border-radius:99px;padding:10px 18px}
+.app{width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;font:600 24px/1 var(--mono);letter-spacing:-.06em;background:linear-gradient(150deg,#2f7fe0,#123f9b)}
+.app.k{background:linear-gradient(#3c4640,#0a1511)}
+.sh{background:var(--dark);border-radius:30px;box-shadow:0 44px 80px -24px rgb(6 60 40/.7),0 8px 22px rgb(6 70 46/.18);color:var(--soft);font:400 16px/1.55 var(--mono);letter-spacing:-.03em;padding:24px 28px 28px}
+.sh .cap{display:flex;align-items:center;gap:12px;color:var(--cream);font:500 17px/1 "Geist",sans-serif;letter-spacing:-.015em;margin-bottom:20px}
+.sh .cap .app{width:32px;height:32px;border-radius:10px;font-size:13px}
+.sh p{margin:0 0 9px;overflow-wrap:anywhere;animation:show .35s var(--t,0s) both}
+.sh .cm{color:var(--cream)}
+.sh .ask{color:#ffd58a}
+.sh .ask b{color:var(--cream);font-weight:600}
+.sh .bar{height:12px;border-radius:99px;background:var(--dark2);margin:4px 0 16px;overflow:hidden;animation:show .35s var(--t,0s) both}
+.sh .bar::before{content:"";display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#18b877,var(--mint));box-shadow:0 0 18px var(--mint);animation:fill 1.9s calc(var(--t,0s) + .2s) cubic-bezier(.5,.1,.3,1) both}
+@keyframes fill{from{width:0}to{width:100%}}
+.sh .rd{font:600 27px/1.1 var(--head);letter-spacing:-.035em;color:var(--mint);margin:0}
+.chat{background:var(--paper);border-radius:32px;box-shadow:0 44px 80px -26px rgb(6 70 46/.6),0 8px 22px rgb(6 70 46/.14);padding:22px 24px 22px}
+.chat .hd{display:flex;align-items:center;gap:13px;font-weight:500;font-size:20px}
+.chat .hd img{width:36px;height:36px}
+.chat .hd .off{margin-left:auto;display:flex;align-items:center;gap:9px;background:var(--tint);color:var(--leaf);border-radius:99px;padding:8px 16px;font-size:16px;white-space:nowrap}
+.chat .hd .off svg{width:19px;height:19px}
+.chat .me{width:max-content;max-width:100%;margin:30px 0 0 auto;background:var(--ink);color:var(--cream);border-radius:24px 24px 7px 24px;padding:14px 22px;font-size:20px}
+.chat .re{margin:26px 0 34px;font:600 clamp(32px,8.4cqw,48px)/1.04 var(--head);letter-spacing:-.042em;animation:show .4s .7s both}
+.chat .in{display:flex;align-items:center;justify-content:space-between;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);padding:9px 9px 9px 22px;color:var(--leaf)}
+.chat .in b{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.chat .in svg{width:18px;height:18px}
+.ph{width:286px;height:540px;border-radius:52px;background:var(--dark);padding:10px;box-shadow:0 50px 80px -26px rgb(6 60 40/.7),0 8px 22px rgb(6 70 46/.2);animation:rise .5s cubic-bezier(.2,.9,.3,1) both}
+.ph .scr{height:100%;border-radius:42px;background:var(--paper);padding:26px 18px 18px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.ph .ttl{font:600 27px/1 var(--head);letter-spacing:-.04em}
+.ph .pp{width:96px;height:96px;border-radius:27px;background:linear-gradient(150deg,#38d58d,#07784b);display:grid;place-items:center}
+.ph .pp svg{width:50px;height:50px}
+.ph .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;line-height:1.35}
+.ph .get{align-self:stretch;margin-top:auto;font-size:19px;padding:15px}
+.ph .fi{display:flex;align-items:center;gap:10px;background:var(--tint);border-radius:18px;padding:12px 14px;font:500 14px/1.25 var(--mono);letter-spacing:-.05em;overflow-wrap:anywhere}
+.ph .fi svg{width:19px;height:19px;flex:none}
+.ph .dl{border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--line);padding:16px;font-weight:500;line-height:1.25}
+.ph .dl span{display:block;color:var(--leaf);margin-top:2px;font-size:16px;font-weight:400}
+.ph .dl i{display:block;height:9px;border-radius:9px;background:var(--tint);margin-top:13px;overflow:hidden}
+.ph .dl i::before{content:"";display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#5fd59f,var(--acc));animation:fill 2.6s .5s cubic-bezier(.5,.1,.3,1) both}
+.ph .chat{box-shadow:none;padding:0;border-radius:0;flex:1;display:flex;flex-direction:column;background:none}
+.ph .chat .hd{font-size:18px}.ph .chat .hd .off{padding:7px 12px;font-size:14px}
+.ph .chat .me{font-size:17px;padding:11px 17px}
+.ph .chat .re{font-size:33px;margin-bottom:auto}
+
 /* список */
 .list{padding:clamp(44px,6vw,84px) 0 40px}
 h2{font:600 clamp(36px,4.9vw,68px)/1 var(--head);letter-spacing:-.042em;margin:0;max-width:16ch;text-wrap:balance}
@@ -149,10 +222,22 @@ dialog::backdrop{background:rgb(241 241 224/.9);backdrop-filter:blur(8px)}
 .sheet .who{padding-right:48px}
 .x{position:absolute;right:20px;top:20px;border:0;background:var(--tint);width:44px;height:44px;border-radius:50%;font-size:19px;cursor:pointer;line-height:1}
 .x:hover{background:var(--soft)}
-.sheet ol{margin:26px 0 0;padding-left:1.3em;display:grid;gap:20px}
-.sheet li{font-weight:500;padding-left:4px}
-.sheet li::marker{color:var(--acc);font-weight:600}
-.sheet li .term{margin-top:12px;font-size:15px;padding:18px 20px}
+.sheet .tabs{margin:24px 0 0;background:var(--tint);border-radius:99px;padding:5px;width:max-content;max-width:100%}
+.sheet ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:24px;counter-reset:n}
+.sheet li{counter-increment:n;position:relative;padding-left:52px;min-height:36px}
+.sheet li::before{content:counter(n);position:absolute;left:0;top:-3px;font:600 38px/1 var(--head);letter-spacing:-.05em;color:var(--acc)}
+.sheet li>b{display:block;font:600 21px/1.25 var(--head);letter-spacing:-.03em}
+.sheet li .term,.sheet details .term{margin-top:12px;font-size:15px;padding:18px 20px}
+.sheet details{margin-top:12px;background:var(--tint);border-radius:22px;padding:0 20px}
+.sheet ol+details{margin-top:30px}
+.sheet summary{cursor:pointer;font-weight:500;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.sheet summary::-webkit-details-marker{display:none}
+.sheet summary::after{content:"+";font:500 25px/1 var(--head);color:var(--leaf)}
+.sheet details[open] summary::after{content:"\2212"}
+.sheet details p{margin:0 0 4px}
+.sheet details[open]{padding-bottom:20px}
+.sheet details code{background:var(--paper)}
+code{font:500 .9em var(--mono);letter-spacing:-.03em;background:var(--tint);border-radius:8px;padding:2px 8px}
 .sheet .links{margin:26px 0 0;font-weight:500}
 .note{margin:18px 0 0;font-weight:400}
 
@@ -165,6 +250,7 @@ dialog::backdrop{background:rgb(241 241 224/.9);backdrop-filter:blur(8px)}
   .first{grid-template-columns:minmax(0,1fr);gap:44px;padding:34px 0 64px}
   h1{font-size:clamp(58px,13vw,104px)}
   .deck{--w:min(100vw - 40px,640px);justify-self:center;margin:0}
+  .howgrid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   body{font-size:17px}
@@ -176,7 +262,26 @@ dialog::backdrop{background:rgb(241 241 224/.9);backdrop-filter:blur(8px)}
   .pick{padding:12px 18px 14px}
   input[type=range]{height:44px;margin-top:6px}
   .ticks{font-size:14px}
-  .sheet{padding:26px 22px 28px}
+  .sheet{padding:26px 20px 28px}
+  .sheet li{padding-left:40px}
+  .sheet li::before{font-size:32px}
+  .sheet li>div:last-child:not(:first-child){margin-left:-40px}
+  .tabs button{padding:8px 14px}
+  .howtop .tabs{width:100%;gap:2px}
+  .howtop .tabs button{flex:1 1 auto;padding:9px 4px;font-size:16px}
+  .howgrid{margin-top:26px;gap:22px}
+  .step{padding:16px 18px 18px 14px;gap:16px;border-radius:26px}
+  .step .no{font-size:38px}
+  .step b{font-size:22px}
+  .stage{min-height:500px;padding:26px 14px;margin-inline:-18px;border-radius:0}
+  .sh{font-size:14px;padding:20px 20px 24px;border-radius:26px}
+  .sc .card{padding:24px}
+  .key{min-width:78px;height:78px;font-size:23px;padding:0 16px}
+  .find .fi{font-size:23px}.find .ro{font-size:18px;gap:14px;padding:13px}
+  .app{width:48px;height:48px;font-size:20px}
+  .chat{padding:20px}
+  .chat .me{font-size:18px}
+  .ph{height:500px;width:268px}
   .wrap.panel{width:100%;padding-inline:18px;border-radius:0}
   .end .pill{font-size:19px;padding:9px 26px 9px 9px;gap:13px}
   .end .pill img{width:48px;height:48px}
@@ -194,7 +299,7 @@ dialog::backdrop{background:rgb(241 241 224/.9);backdrop-filter:blur(8px)}
   <header class="wrap top">
     <a class="brand" href="#hero" aria-label="HoodieFade, top of the page"><img src="data:image/jpeg;base64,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" alt="" width="42" height="42">@HoodieFade_</a>
     <nav class="nav" aria-label="Page">
-      <a href="#list">Models</a><a href="#agent">Claude Code</a><a href="#faq">Questions</a><a href="https://github.com/HoodieFade/all-uncensored-ai" target="_blank" rel="noopener">GitHub</a>
+      <a href="#how">How to run it</a><a href="#list">Models</a><a href="#agent">Claude Code</a><a href="#faq">Questions</a><a href="https://github.com/HoodieFade/all-uncensored-ai" target="_blank" rel="noopener">GitHub</a>
       <a class="pill" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener">Follow</a>
     </nav>
   </header>
@@ -228,6 +333,19 @@ dialog::backdrop{background:rgb(241 241 224/.9);backdrop-filter:blur(8px)}
 </section>
 
 <main>
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="howtop">
+      <h2 id="howhead">Paste one line, it does the rest</h2>
+      <div class="tabs" id="howtabs" role="group" aria-label="Where you want to run it"></div>
+    </div>
+    <div class="howgrid">
+      <ol class="steps" id="steps"></ol>
+      <div class="stage"><canvas class="glass" data-glass="full" aria-hidden="true"></canvas><div id="scene" style="display:contents"></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="list" id="list">
   <div class="wrap">
     <h2 id="listhead">The smartest ones you can run</h2>
@@ -263,6 +381,11 @@ dialog::backdrop{background:rgb(241 241 224/.9);backdrop-filter:blur(8px)}
   <div class="wrap">
     <h2>Before you download one</h2>
     <dl>
+      <div><dt>What does that line do?</dt><dd>It runs <a href="https://github.com/HoodieFade/all-uncensored-ai/blob/main/install.ps1" target="_blank" rel="noopener">an open install script</a>. It adds a small helper called uai, the free app Ollama and Python if you don't have it, then checks that the model fits your computer and downloads it.</dd></div>
+      <div><dt>How do I open it tomorrow?</dt><dd>Open Ollama and pick my-ai. It's already on your disk, so nothing downloads twice.</dd></div>
+      <div><dt>Can I swap it for another one?</dt><dd>Paste the other model's line and my-ai becomes that one. The old file stays on your disk until you remove it.</dd></div>
+      <div><dt>How do I delete it?</dt><dd>Open a terminal, type <code>uai remove</code> and hit Enter. It asks before it deletes each thing. On a phone you delete it inside PocketPal.</dd></div>
+      <div><dt>It stopped halfway, what now?</dt><dd>Paste the same line again and it keeps going. If you had Ollama before this, update it first, the newest models need a recent version.</dd></div>
       <div><dt>What makes it uncensored?</dt><dd>Somebody took an open model and cut out the part that refuses. Names like heretic, abliterated and derestricted all mean that.</dd></div>
       <div><dt>Is it as smart as ChatGPT or Claude?</dt><dd>No, the big paid ones are still smarter. You run one of these because it's private, it's free and it answers.</dd></div>
       <div><dt>Where do the scores come from?</dt><dd>The public <a href="https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard" target="_blank" rel="noopener">UGI Leaderboard</a>. Uncensored IQ is what it knows and how freely it talks, and "says yes" is how often it agrees to answer.</dd></div>
@@ -322,7 +445,7 @@ const size = (n) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10) + ' GB';
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
 /* ---------- рифлене скло ---------- */
-const FS = `precision highp float; uniform vec2 R; uniform float T,A;
+const FS = `precision highp float; uniform vec2 R; uniform float T,A,B;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 float bl(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}
@@ -330,9 +453,9 @@ vec3 scene(vec2 p){ vec2 w=vec2(ns(p*.9+2.+T*.05),ns(p*.9+7.-T*.04))-.5; p+=w*.5
   vec3 c=vec3(.94,.905,.82); c=mix(c,vec3(.52,.86,.70),bl(p,vec2(.55,.1),vec2(.55,.95))*.75); c=mix(c,vec3(.24,.72,.53),bl(p,vec2(1.0,.35),vec2(.75,.7))*.9); c=mix(c,vec3(.10,.50,.38),bl(p,vec2(1.5,-.1),vec2(.55,.6))*.9); c=mix(c,vec3(.48,.76,.92),bl(p,vec2(1.6,.9),vec2(.7,.5))*.95); c=mix(c,vec3(1.,.64,.36),bl(p,vec2(1.45,-.95),vec2(.65,.42))*.95); c=mix(c,vec3(1.,.86,.62),bl(p,vec2(.7,-.8),vec2(.55,.4))*.8); return c; }
 void main(){ vec2 g=(gl_FragCoord.xy-.5*R)/min(R.x,R.y)*2., p; float asp=R.x/R.y;
   if(asp<1.05) p=vec2(-g.y*.95/ (R.y/R.x)*1.25+.22,g.x*.8); else p=vec2(g.x*(1.95/asp),g.y);
-  float a=.14, N=asp<1.05?9.:13.; float x=dot(g,vec2(cos(a),sin(a))), t=fract(x*N)*2.-1., bend=t*t*t*.55+t*.35; vec2 q=p+(asp<1.05?vec2(.0,bend*.3):vec2(cos(a),sin(a))*bend*.34); float m=smoothstep(-.35,.5,p.x)*A;
+  float a=.14, N=asp<1.05?9.:13.; float x=dot(g,vec2(cos(a),sin(a))), t=fract(x*N)*2.-1., bend=t*t*t*.55+t*.35; vec2 q=p+(asp<1.05?vec2(.0,bend*.3):vec2(cos(a),sin(a))*bend*.34); float m=smoothstep(-.35,.5,p.x+B)*A;
   vec3 s=scene(q), col=mix(scene(p),s,m); col*=mix(1.,.84+.26*smoothstep(-1.,1.,-t)+.10*pow(max(1.-abs(t+.55)*2.6,0.),2.),m); col+=s*pow(max(1.-abs(t+.62)*4.,0.),2.)*.55*m; col*=mix(vec3(1.),vec3(.80,.95,.88),m*smoothstep(.82,1.,abs(t)));
-  col=mix(vec3(.94,.905,.82),col,smoothstep(-.7,.15,p.x));
+  col=mix(vec3(.94,.905,.82),col,smoothstep(-.7,.15,p.x+B));
   col=pow(col,vec3(1./2.2)); col+=(hash(gl_FragCoord.xy)-.5)*.012; gl_FragColor=vec4(col,1.); }`;
 function glass(c) {
   const gl = c.getContext('webgl', { antialias:false, alpha:false, preserveDrawingBuffer:true }); if (!gl) return c.remove();
@@ -340,7 +463,7 @@ function glass(c) {
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return c.remove();
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'v'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'v'), 2, gl.FLOAT, false, 0, 0);
-  const u = (n) => gl.getUniformLocation(pr, n), uR = u('R'), uT = u('T'); gl.uniform1f(u('A'), 1);
+  const u = (n) => gl.getUniformLocation(pr, n), uR = u('R'), uT = u('T'); gl.uniform1f(u('A'), 1); gl.uniform1f(u('B'), c.dataset.glass === 'full' ? 2.6 : 0);
   let move = c.dataset.glass === 'move' && !still, seen = true, n = 0, t0 = 0, last = 0;
   const paint = (t) => { gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const fit = () => { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; const k = Math.min(devicePixelRatio || 1, move ? Math.sqrt(1.5e6 / (w * h)) : 2); c.width = Math.round(w * Math.max(k, .75)); c.height = Math.round(h * Math.max(k, .75)); gl.viewport(0, 0, c.width, c.height); paint(last); };
@@ -371,8 +494,8 @@ function whoRow(m, id) {
   const w = el('div', 'who'), t = el('div'), h = el('h3', '', m.n); if (id) h.id = id;
   t.append(h, el('p', 'by', [m.w && `${m.w.split(' ')[0]} model`, `by ${m.a}`].filter(Boolean).join(' '))); w.append(logo(m.f, 'logo'), t); return w;
 }
-function card(m) {
-  const li = el('li', 'card'), b = best(m);
+function card(m, tag = 'li') {
+  const li = el(tag, 'card'), b = best(m);
   li.append(whoRow(m), el('p', 'good', good(m)));
   const ms = el('div', 'meters');
   if (m.y != null) ms.append(meter('Says yes', m.y, 10, `${m.y}/10`));
@@ -393,10 +516,10 @@ function render() {
   const fit = pool().filter(best);
   $('count').textContent = fit.length; $('fits').textContent = `of them run on ${devName()}`;
   $('listhead').textContent = `${HEAD[state.sort]} for ${devName()}`;
-  front(fit.sort(sorts.k)[0]);
+  front(fit.sort(sorts.k)[0]); how();
   const q = state.q.trim().toLowerCase();
   const list = fit.filter(m => (!state.use || m.t.includes(state.use)) && (!state.fam || m.f === state.fam) && (!q || (m.n + ' ' + m.a + ' ' + FAM[m.f]).toLowerCase().includes(q))).sort(sorts[state.sort]);
-  $('grid').replaceChildren(...list.slice(0, state.show).map(card));
+  $('grid').replaceChildren(...list.slice(0, state.show).map(m => card(m)));
   $('none').hidden = list.length > 0; $('more').hidden = list.length <= state.show; $('more').textContent = `Show ${Math.min(24, list.length - state.show)} more`;
 }
 function chips(box, items, key) {
@@ -429,27 +552,121 @@ function termRow(text) {
   const box = el('div'), t = el('div', 'term', text), r = el('div', 'copyrow'), b = el('button', 'pill', 'Copy'); b.type = 'button'; b.onclick = () => copy(text, b); r.append(b); box.append(t, r); return box;
 }
 const link = (href, text) => { const a = el('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
-const item = (...n) => { const li = el('li'); li.append(...n); return li; };
-function open_(m) {
-  const b = best(m) || m.q[0], s = $('sheet'), ol = el('ol');
-  if (m.r === 'pocket') {
-    ol.append(item('Install ', link('https://pocketpal.dev', 'PocketPal AI'), ' on your phone, it\'s free.'));
-    ol.append(item('Open Models, tap the plus, choose Hugging Face and search for this', termRow(m.g)));
-    ol.append(item(`Download the file with ${b[0]} in its name (${b[1]} GB) and start talking.`));
-  } else if (m.r === 'llama' || b[2] > 1) {
-    const mac = state.dev === 'mac'; ol.append(item('Install llama.cpp, it\'s free. If you already have it, update it first.', termRow(mac ? 'brew install llama.cpp' : 'winget install llama.cpp')));
-    ol.append(item('Open a new terminal and paste this', termRow(`llama-server -hf ${m.g}:${b[0]}${m.x ? ' --no-jinja --chat-template ' + m.x : ''}`)));
-    ol.append(item(`It downloads ${size(b[1])} once, then you open localhost:8080 in your browser and start talking.`));
-  } else {
-    ol.append(item('Install ', link('https://ollama.com/download', 'Ollama'), ', it\'s free. If you already have it, update it first.'));
-    ol.append(item('Open a new terminal and paste this', termRow(`ollama run hf.co/${m.g}:${b[0]}`)));
-    ol.append(item(`It downloads ${size(b[1])} once, then you just type your question.`));
-  }
-  const l = el('p', 'links'); l.append(link('https://huggingface.co/' + m.h, 'See it on Hugging Face'));
-  s.replaceChildren(whoRow(m, 'dlgName'), ol);
-  if (!best(m)) s.append(el('p', 'note', 'Heads up, this one is too big for the memory you picked.'));
-  s.append(l); $('dlg').showModal(); $('dlg').focus();
+/* Одна команда ставить усе. Установник лежить у нас на GitHub, і він сам звіряє, чи модель влізе. */
+const RAW = 'https://raw.githubusercontent.com/HoodieFade/all-uncensored-ai/main/install';
+const SRC = (os) => 'https://github.com/HoodieFade/all-uncensored-ai/blob/main/install.' + (os === 'win' ? 'ps1' : 'sh');
+const ref = (m, b) => `hf.co/${m.g}:${b[0]}`;
+const oneLine = (m, b, os) => os === 'win' ? `$env:UAI_MODEL='${ref(m, b)}'; irm ${RAW}.ps1 | iex` : `curl -fsSL ${RAW}.sh | UAI_MODEL=${ref(m, b)} bash`;
+const OS = { win:'Windows', mac:'Mac', linux:'Linux', phone:'Phone' };
+const myOS = /Macintosh/.test(navigator.userAgent) ? 'mac' : /Linux|X11|CrOS/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : 'win';
+const osOf = (dev) => dev === 'phone' ? 'phone' : dev === 'mac' ? 'mac' : myOS === 'linux' ? 'linux' : 'win';
+const TERM = {
+  win:['Open PowerShell', 'You already have it. Press the Windows key, type powershell and hit Enter.'],
+  mac:['Open Terminal', 'You already have it. Press Cmd + Space, type terminal and hit Return.'],
+  linux:['Open a terminal', 'Ctrl + Alt + T opens it on most systems.'],
+};
+const TALK = {
+  win:'Open Ollama from the Start menu and pick my-ai. It works offline too.',
+  mac:'Open Ollama from Applications and pick my-ai. It works offline too.',
+  linux:'Type ollama run my-ai and start typing. It works offline too.',
+};
+const PASTE = { win:'press Ctrl + V and hit Enter', mac:'press Cmd + V and hit Return', linux:'press Ctrl + Shift + V and hit Enter' };
+function tabs(box, list, on, pick) {
+  box.replaceChildren(...list.map(o => { const b = el('button', '', OS[o]); b.type = 'button'; b.setAttribute('aria-pressed', String(o === on)); b.onclick = () => pick(o); return b; }));
 }
+const step = (title, ...n) => { const li = el('li'); li.append(el('b', '', title), ...n); return li; };
+const drop = (title, ...n) => { const d = el('details'); d.append(el('summary', '', title), ...n); return d; };
+const para = (...n) => { const p = el('p'); p.append(...n); return p; };
+function open_(m, os = m.r === 'pocket' ? 'phone' : osOf(state.dev)) {
+  const b = best(m) || m.q[0], s = $('sheet'), ol = el('ol'), out = [whoRow(m, 'dlgName')];
+  if (os !== 'phone') { const t = el('div', 'tabs'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Your system'); tabs(t, ['win', 'mac', 'linux'], os, (o) => { open_(m, o); }); out.push(t); }
+  if (!best(m)) out.push(el('p', 'note', 'Heads up, this one is too big for the memory you picked.'));
+  out.push(ol);
+  if (os === 'phone') {
+    ol.append(step('Get PocketPal AI', 'It\'s free on the ', link('https://apps.apple.com/us/app/pocketpal-ai/id6502579498', 'App Store'), ' and ', link('https://play.google.com/store/apps/details?id=com.pocketpalai', 'Google Play'), '.'));
+    ol.append(step('Find the model', 'In the app open Models, tap the plus, choose Hugging Face and search for this.', termRow(m.g)));
+    ol.append(step('Download it', `Take the file with ${b[0]} in its name, it's ${size(b[1])}.`));
+    ol.append(step('Start talking', 'Tap Load and type. It works offline too.'));
+  } else if (m.r === 'llama' || b[2] > 1) {
+    const brew = os === 'mac' ? ['This one runs in llama.cpp, it\'s free too. The line needs ', link('https://brew.sh', 'Homebrew'), '.'] : os === 'linux' ? ['This one runs in llama.cpp, it\'s free too. The line needs Homebrew, and there are ', link('https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md', 'other ways to install it'), '.'] : ['This one runs in llama.cpp, it\'s free too.'];
+    ol.append(step(...TERM[os]));
+    ol.append(step('Install llama.cpp', ...brew, ' If you already have it, update it.', termRow(os === 'win' ? 'winget install llama.cpp' : 'brew install llama.cpp')));
+    ol.append(step('Open a new window and paste this', `It downloads ${size(b[1])} the first time.`, termRow(`llama-server -hf ${m.g}:${b[0]}${m.x ? ' --no-jinja --chat-template ' + m.x : ''}`)));
+    ol.append(step('Start talking', 'Open localhost:8080 in your browser and type.'));
+  } else {
+    ol.append(step(...TERM[os]));
+    ol.append(step('Paste this line', `Copy it, ${PASTE[os]}.`, termRow(oneLine(m, b, os))));
+    ol.append(step('Type y when it asks', `It installs Ollama, which is a free app, and downloads ${size(b[1])}. If the model is too heavy for your computer, it offers a lighter one.${os === 'win' ? '' : ' It may want your password to install Ollama, and you won\'t see the letters as you type.'}`));
+    ol.append(step('Start talking', TALK[os]));
+    out.push(drop('I already have Ollama', para('Update it, then paste this in a terminal.'), termRow(`ollama run ${ref(m, b)}`)));
+    out.push(drop('What does that line do?', para('It runs ', link(SRC(os), 'this script'), ', you can read it first. It adds a small helper called uai, Python if you don\'t have it, and Ollama, then checks your computer and downloads the model. To remove the model and Ollama later, type ', el('code', '', 'uai remove'), '.')));
+  }
+  const l = el('p', 'links'); l.append(link('https://huggingface.co/' + m.h, 'See it on Hugging Face')); out.push(l);
+  s.replaceChildren(...out); if (!$('dlg').open) $('dlg').showModal(); $('dlg').focus();
+}
+
+/* ---------- інструкція на сторінці ---------- */
+const svg = (inner, box = 24) => { const d = document.createElement('template'); d.innerHTML = `<svg viewBox="0 0 ${box} ${box}" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`; return d.content.firstChild; };
+const I = { find:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m20 20-4.800-4.800"/>', up:'<path d="M12 19V5m-6 6 6-6 6 6" stroke="#fdf8ec"/>', off:'<path d="M3 3l18 18M8.500 15.500a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4-2.400M2 8.600a15 15 0 0 1 4.500-2.900M19 12a10 10 0 0 0-4.500-2.600M22 8.600A15 15 0 0 0 11 5M12 19.500h.01"/>', bubble:'<path d="M20 5H4v11h4v4l5-4h7z" stroke="#fff"/>', win:'<path d="M3 4.500l8-1.100V11.400H3zM12.500 3.200 21 2v9.400h-8.500zM3 12.800h8v8L3 19.700zM12.500 12.800H21V22l-8.500-1.200z" fill="#0b6b45" stroke="none"/>' };
+const HOW = (os) => os === 'phone' ? [
+  ['Pick a model', 'Set the memory up top to what your phone has, find one you like and hit Run it.'],
+  ['Get PocketPal AI', 'It\'s a free app on the App Store and Google Play.'],
+  ['Download the model', 'In the app open Models, tap the plus, choose Hugging Face and paste the name you copied.'],
+  ['Start talking', 'Tap Load and type. It works offline too.'],
+] : [
+  ['Pick a model', 'Set your memory up top, find one you like in the list and hit Run it.'],
+  TERM[os],
+  ['Paste the line', `Copy it from the model's window, ${PASTE[os]}. When it asks something, type y.`],
+  ['Start talking', TALK[os]],
+];
+let hOS = osOf(state.dev), hAt = 0, hPlay = !still, hTimer = 0, hSeen = false, hDrawn = '';
+function talkBox(os) {
+  const c = el('div', 'chat'), h = el('div', 'hd'), off = el('span', 'off'), i = el('div', 'in'), im = el('img'), up = el('b');
+  if (os !== 'phone') { im.alt = ''; im.src = 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.60.0/icons/ollama.svg'; h.append(im); }
+  off.append(svg(I.off), 'Offline'); h.append(os === 'phone' ? 'PocketPal' : 'my-ai', off); up.append(svg(I.up)); i.append('Send a message', up);
+  c.append(h, el('div', 'me', 'roast my startup idea'), el('div', 're', 'Gladly. Sit down first.'), i); return c;
+}
+function scene(i) {
+  const m = top1, b = m && best(m), box = el('div', 'sc'); if (!m) return box;
+  if (i === 0) { box.classList.add('sc-card'); box.append(card(m, 'div')); return box; }
+  box.setAttribute('aria-hidden', 'true');
+  if (hOS === 'phone') {
+    const p = el('div', 'ph'), s = el('div', 'scr'); p.append(s); p.setAttribute('aria-hidden', 'true');
+    if (i === 1) { const a = el('div', 'pp'); a.append(svg(I.bubble)); const mid = el('div', 'mid'); mid.append(a, el('div', 'ttl', 'PocketPal AI'), el('div', '', 'App Store and Google Play')); s.append(mid, el('span', 'pill get', 'Get it free')); }
+    else if (i === 2) { const f = el('div', 'fi'), d = el('div', 'dl', b[0]); f.append(svg(I.find), el('span', '', m.g)); d.append(el('span', '', size(b[1])), el('i')); s.append(el('div', 'ttl', 'Models'), f, d, el('span', 'pill get', 'Load')); }
+    else s.append(talkBox('phone'));
+    return p;
+  }
+  if (i === 1) {
+    box.classList.add('sc-keys'); const k = el('div', 'keys'), f = el('div', 'find'), fi = el('div', 'fi'), t = el('span'), r = el('div', 'ro');
+    for (const x of hOS === 'win' ? ['@'] : hOS === 'mac' ? ['Cmd', 'Space'] : ['Ctrl', 'Alt', 'T']) { const y = el('div', 'key', x === '@' ? '' : x); if (x === '@') y.append(svg(I.win)); k.append(y); }
+    t.append(hOS === 'win' ? 'powershell' : 'terminal', el('i')); fi.append(svg(I.find), t);
+    r.append(el('span', hOS === 'win' ? 'app' : 'app k', '>_'), hOS === 'win' ? 'Windows PowerShell' : 'Terminal', el('kbd', '', hOS === 'mac' ? 'Return' : 'Enter'));
+    f.append(...(hOS === 'linux' ? [r] : [fi, r])); box.append(k, f); return box;
+  }
+  if (i === 2) {
+    const w = el('div', 'sh'), cap = el('div', 'cap'); cap.append(el('span', hOS === 'win' ? 'app' : 'app k', '>_'), hOS === 'win' ? 'Windows PowerShell' : 'Terminal'); w.append(cap);
+    const ln = (t, cls, txt, bold) => { const p = el('p', cls, txt); p.style.setProperty('--t', t + 's'); if (bold) p.append(el('b', '', bold)); w.append(p); return p; };
+    ln(.15, 'cm', (hOS === 'win' ? 'PS> ' : '$ ') + (m.r === 'ollama' && b[2] === 1 ? oneLine(m, b, hOS) : `llama-server -hf ${m.g}:${b[0]}`));
+    ln(1, 'ask', 'Install Ollama now? [Y/n] ', 'y'); ln(1.5, '', `Downloading the model (${size(b[1])})`);
+    const bar = el('div', 'bar'); bar.style.setProperty('--t', '1.6s'); w.append(bar); ln(3.6, 'rd', 'Your private AI is ready'); box.append(w); return box;
+  }
+  box.append(talkBox(hOS)); return box;
+}
+function go(i) { hAt = i; for (const [n, b] of [...$('steps').querySelectorAll('.step')].entries()) b.setAttribute('aria-pressed', String(n === i)); $('scene').replaceChildren(scene(i)); }
+function how() {
+  if ((hOS === 'linux' ? 'pc' : hOS === 'win' ? 'pc' : hOS) !== state.dev) hOS = osOf(state.dev);
+  const key = [hOS, top1?.g, top1 && best(top1)?.[0]].join(); if (key === hDrawn) return; hDrawn = key;
+  $('howhead').textContent = hOS === 'phone' ? 'One free app and it\'s on your phone' : 'Paste one line, it does the rest';
+  tabs($('howtabs'), Object.keys(OS), hOS, (o) => { hOS = o; const d = o === 'phone' ? 'phone' : o === 'mac' ? 'mac' : 'pc'; hAt = 0; if (d !== state.dev) { state.dev = d; state.at = DEV[d].at; state.show = 24; all(); } else how(); });
+  $('steps').replaceChildren(...HOW(hOS).map(([t, x], n) => {
+    const li = el('li'), b = el('button', 'step'), tx = el('span', 'tx'); b.type = 'button'; tx.append(el('b', '', t), el('span', '', x)); b.append(el('span', 'no', n + 1), tx);
+    b.onclick = () => { hPlay = false; go(n); }; li.append(b); return li;
+  }));
+  go(Math.min(hAt, 3));
+}
+/* кроки гортаються самі, поки людина не натисне на якийсь */
+new IntersectionObserver((e) => { hSeen = e[0].isIntersecting; clearInterval(hTimer); if (hSeen && hPlay) hTimer = setInterval(() => { if (!hPlay || document.hidden || $('dlg').open) return; if (!$('scene').parentElement.matches(':hover')) go((hAt + 1) % 4); }, 5200); }, { threshold:.25 }).observe($('steps'));
 $('dlgX').onclick = () => $('dlg').close();
 $('dlg').onclick = (e) => { if (e.target === $('dlg')) $('dlg').close(); };
 let tt;
