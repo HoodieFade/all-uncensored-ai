@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="all-uncensored-ai: three pixel-censored logos marked Uncensored above the wordmark. The strongest uncensored AI your computer can run. Local. Free. One command." src="assets/hero.png" width="100%">
+  <img alt="250 AIs that quit saying no. Claude, ChatGPT and Gemini refuse, a free uncensored model on your own PC answers." src="assets/hero.png" width="100%">
 </p>
 
 <p align="center">
